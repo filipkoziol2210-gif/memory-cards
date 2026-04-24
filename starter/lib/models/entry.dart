@@ -1,24 +1,11 @@
-// A single memory card entry.
-// This is the core data model of the whole app — every screen uses this class.
 class Entry {
-  // Unique identifier — we use the creation timestamp as a simple ID.
   final String id;
-
-  // The short headline of the memory.
   final String title;
-
-  // The longer description text.
   final String text;
-
-  // The date the student assigns to this memory (not necessarily today).
   final DateTime date;
-
-  // Categories/labels for the entry — added in Stage 4.
   final List<String> tags;
-
-  // File path of an attached photo — added in Stage 5 (Track A).
-  // null means no photo is attached.
   final String? imagePath;
+  final bool isFav; // Keeping this final
 
   const Entry({
     required this.id,
@@ -27,20 +14,19 @@ class Entry {
     required this.date,
     this.tags = const [],
     this.imagePath,
+    this.isFav = false, // Default to false
   });
 
   // --- Serialization ---
-  // toJson / fromJson let us save and load entries from storage (Stage 3).
-  // We write them manually so every line is readable — no code generation magic.
-
   Map<String, dynamic> toJson() {
     return {
       'id': id,
       'title': title,
       'text': text,
-      'date': date.toIso8601String(), // e.g. "2025-09-01T00:00:00.000"
+      'date': date.toIso8601String(),
       'tags': tags,
       'imagePath': imagePath,
+      'isFav': isFav
     };
   }
 
@@ -52,11 +38,11 @@ class Entry {
       date: DateTime.parse(json['date'] as String),
       tags: List<String>.from(json['tags'] as List? ?? []),
       imagePath: json['imagePath'] as String?,
+      isFav: json['isFav'] as bool? ?? false, // Added null safety check
     );
   }
 
-  // copyWith lets you create a modified copy of an entry (useful for editing).
-  // e.g.  entry.copyWith(title: 'New title')
+  // --- The Fixed copyWith ---
   Entry copyWith({
     String? id,
     String? title,
@@ -64,6 +50,7 @@ class Entry {
     DateTime? date,
     List<String>? tags,
     String? imagePath,
+    bool? isFav, // 1. Added this parameter
   }) {
     return Entry(
       id: id ?? this.id,
@@ -72,6 +59,7 @@ class Entry {
       date: date ?? this.date,
       tags: tags ?? this.tags,
       imagePath: imagePath ?? this.imagePath,
+      isFav: isFav ?? this.isFav, // 2. Use the new value or the current one
     );
   }
 }

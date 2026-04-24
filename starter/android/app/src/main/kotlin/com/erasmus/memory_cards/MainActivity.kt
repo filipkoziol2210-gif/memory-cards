@@ -1,5 +1,8 @@
 package com.erasmus.memory_cards
 
-import io.flutter.embedding.android.FlutterActivity
+// IMPORTUJEMY FlutterFragmentActivity zamiast FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// ZMIENIAMY DZIEDZICZENIE na FlutterFragmentActivity
+class MainActivity: FlutterFragmentActivity() {
+}

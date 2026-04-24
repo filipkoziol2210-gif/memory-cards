@@ -1,5 +1,5 @@
 name: memory_cards
-description: Memory Cards – A Visual Journal Flutter app (course project).
+description: Memory Cards – A Visual Journal Flutter app.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -10,25 +10,41 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # Date formatting  (used from Stage 1)
-  intl: ^0.20.0
+  # Date and Time Formatting
+  intl: ^0.20.1
 
-  # Local storage  (used from Stage 3)
-  shared_preferences: ^2.3.0
+  # Local Database / Preferences
+  shared_preferences: ^2.5.0
 
-  # Photo attachment  (used in Stage 5, Track A)
-  image_picker: ^1.1.0
+  # Camera and Gallery
+  image_picker: ^1.1.2
+  local_auth: ^2.3.0
+  # --- NOTIFICATION STACK ---
+  # Core notification plugin
+  flutter_local_notifications: ^18.0.1
 
-  # Local notifications  (used in Stage 5, Track C)
-  flutter_local_notifications: ^18.0.0
+  # Timezone database
   timezone: ^0.10.0
+
+  # Native timezone detection (CRITICAL for Redmi/Xiaomi)
+  flutter_timezone: ^5.0.2
+  share_plus: ^13.1.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
+
+  # Ensure your images folder is linked here
   assets:
     - assets/images/
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/icon.png"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/images/icon.png"
